@@ -9,21 +9,13 @@
   <title>大脑急救站</title>
   <style>
     :root {
-      /* 低饱和 · 灰 / 蓝灰 / 暖棕 高冷配色 */
-      --bg-a: #e8ecf0;
-      --bg-b: #ece8e3;
-      --bg-c: #dde3e9;
-      --glass: rgba(255, 255, 255, 0.56);
-      --glass-strong: rgba(255, 255, 255, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.72);
-      --hairline: rgba(65, 76, 88, 0.10);
-
-      --text: #2a3138;        /* 深蓝灰主字 */
-      --muted: #6f7882;       /* 雾灰次字 */
-      --slate: #5c6e7e;       /* 蓝灰主强调 */
-      --taupe: #8c7a6b;       /* 低饱和暖棕 */
-      --taupe-soft: rgba(140, 122, 107, 0.12);
-      --ok: #5c6e7e;
+      --bg: #eef0f2;
+      --card: #f8f9fa;
+      --card-sub: #f1f3f5;
+      --text: #2b3137;
+      --muted: #6c757d;
+      --line: #dfe3e7;
+      --slate: #4c6275;
     }
 
     * {
@@ -39,66 +31,48 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", sans-serif;
       color: var(--text);
-      background:
-        radial-gradient(circle at 12% 8%, rgba(162, 178, 194, 0.42), transparent 46%),
-        radial-gradient(circle at 88% 18%, rgba(196, 182, 169, 0.36), transparent 44%),
-        radial-gradient(circle at 50% 95%, rgba(176, 188, 200, 0.35), transparent 50%),
-        linear-gradient(160deg, var(--bg-a), var(--bg-b) 55%, var(--bg-c));
-      background-attachment: fixed;
+      background: var(--bg);
       line-height: 1.5;
-      padding: calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 110px);
+      padding: calc(env(safe-area-inset-top) + 26px) 18px calc(env(safe-area-inset-bottom) + 110px);
       -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
-      max-width: 460px;
+      max-width: 480px;
       margin: 0 auto;
     }
 
     header {
-      margin-bottom: 24px;
-      padding: 0 4px;
+      margin-bottom: 20px;
+      padding: 0 2px;
     }
 
     h1 {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
-      letter-spacing: -0.5px;
-      margin: 0 0 6px;
+      letter-spacing: -0.4px;
+      margin: 0 0 4px;
       color: var(--text);
     }
 
     .sub {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--muted);
       margin: 0;
-      letter-spacing: 0.2px;
-    }
-
-    .glass {
-      background: var(--glass);
-      backdrop-filter: blur(24px) saturate(140%);
-      -webkit-backdrop-filter: blur(24px) saturate(140%);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 8px 30px rgba(42, 49, 56, 0.05);
     }
 
     .primary-bar {
       width: 100%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 20px;
+      border: none;
+      border-radius: 16px;
       padding: 14px 18px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
-      letter-spacing: 0.3px;
-      color: #f6f8fa;
-      background: rgba(74, 88, 102, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 8px 22px rgba(42, 49, 56, 0.12);
+      color: #ffffff;
+      background: var(--slate);
       cursor: pointer;
-      transition: transform 0.14s ease, opacity 0.15s ease;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+      transition: opacity 0.15s ease, transform 0.12s ease;
     }
 
     .primary-bar:active {
@@ -108,39 +82,38 @@
 
     .quote-box {
       display: none;
-      border-radius: 22px;
-      padding: 16px 18px;
-      margin-bottom: 18px;
-      font-size: 14px;
-      color: #4a4037;
-      background: rgba(255, 255, 255, 0.68);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      box-shadow: 0 6px 20px rgba(42, 49, 56, 0.04);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14.5px;
+      color: #4f4339;
+      background: #f3eee8;
+      border: 1px solid #e4dbd0;
     }
 
-    /* 单列极简卡片，减少 ADHD 视觉干扰 */
+    /* 首页大主题：纯色卡片，字号克制，分色 */
     .list-grid {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .card {
-      border-radius: 24px;
-      padding: 18px 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
     .card:active {
-      transform: scale(0.985);
-      background: var(--glass-strong);
+      transform: scale(0.988);
+      background: #f1f3f5;
     }
 
     .card-left {
@@ -148,15 +121,13 @@
     }
 
     .card-title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 600;
-      letter-spacing: -0.2px;
-      margin: 0 0 3px;
-      color: var(--text);
+      margin: 0 0 2px;
     }
 
     .card-desc {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--muted);
       margin: 0;
       white-space: nowrap;
@@ -166,20 +137,15 @@
 
     .pill {
       flex-shrink: 0;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--taupe);
-      background: var(--taupe-soft);
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      letter-spacing: 0.3px;
     }
 
-    /* 详情面板 */
+    /* 详情页 */
     .panel {
       display: none;
-      border-radius: 28px;
-      padding: 20px;
     }
 
     .panel.show {
@@ -189,10 +155,9 @@
     .back {
       background: none;
       border: none;
-      color: var(--slate);
-      font-size: 14px;
-      font-weight: 500;
-      padding: 0 0 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 0 0 10px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -200,63 +165,150 @@
     }
 
     .panel-title {
-      margin: 0 0 12px;
-      font-size: 21px;
+      margin: 0 0 10px;
+      font-size: 19px;
       font-weight: 700;
-      letter-spacing: -0.4px;
     }
 
     .panel-quote {
-      background: var(--taupe-soft);
-      color: #54493f;
-      border-radius: 18px;
-      padding: 13px 15px;
-      font-size: 13.5px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
       margin-bottom: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 二级选项：纯色独立卡片，字号放大 */
+    .item-wrap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
     }
 
     .item {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
-      padding: 13px 4px;
-      border-bottom: 1px solid var(--hairline);
+      padding: 15px 14px;
       cursor: pointer;
+      transition: background 0.12s ease;
     }
 
-    .item:last-child {
-      border-bottom: none;
+    .item:active {
+      background: #f1f3f5;
     }
 
-    .check {
-      width: 20px;
-      height: 20px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(92, 110, 126, 0.45);
+    .sketch-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       flex-shrink: 0;
-      margin-top: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.5);
-      transition: all 0.15s ease;
     }
 
-    .item.done .check {
-      background: var(--slate);
-      border-color: var(--slate);
+    .sketch-badge svg {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .item-text {
-      font-size: 14.5px;
-      color: var(--text);
+      flex: 1;
+      font-size: 16.5px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .check {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1.8px solid rgba(92, 110, 126, 0.35);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: #ffffff;
     }
 
     .item.done .item-text {
       text-decoration: line-through;
+      color: #939ba3 !important;
+      font-weight: 400;
+    }
+
+    .item.done .sketch-badge {
+      opacity: 0.45;
+    }
+
+    /* 三级折叠抽屉 */
+    .sub-toggle {
+      width: 100%;
+      border: none;
+      border-top: 1px solid var(--line);
+      background: var(--card-sub);
       color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .sub-list {
+      display: none;
+      background: #f5f6f8;
+      border-top: 1px solid var(--line);
+      padding: 10px 14px 12px;
+    }
+
+    .sub-list.open {
+      display: block;
+    }
+
+    .sub-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #5c6670;
+      margin: 8px 0 5px;
+    }
+
+    .sub-group-title:first-child {
+      margin-top: 0;
+    }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 13px;
+      color: #3d454d;
+      background: #ffffff;
+      border: 1px solid #e1e5e9;
+      border-radius: 8px;
+      padding: 4px 9px;
+      line-height: 1.35;
     }
 
     .add-row {
@@ -267,55 +319,61 @@
 
     .add-row input {
       flex: 1;
-      border: 1px solid var(--hairline);
+      border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 11px 13px;
-      font-size: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
       color: var(--text);
-      background: rgba(255, 255, 255, 0.65);
+      background: #ffffff;
       outline: none;
-    }
-
-    .add-row input::placeholder {
-      color: #939ba3;
     }
 
     .btn-small {
       border: none;
       border-radius: 14px;
-      padding: 11px 16px;
-      font-size: 13.5px;
+      padding: 12px 17px;
+      font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn-slate {
-      background: var(--slate);
-      color: #f6f8fa;
-    }
-
     .btn-ghost {
-      background: rgba(92, 110, 126, 0.12);
+      background: #e3e7eb;
       color: var(--text);
     }
 
-    /* 顶部轻提示 */
+    .backup-bar {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .backup-bar button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12.5px;
+      cursor: pointer;
+      padding: 4px 8px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .toast {
       position: fixed;
       left: 50%;
       top: calc(env(safe-area-inset-top) + 16px);
       transform: translateX(-50%);
-      background: rgba(42, 49, 56, 0.84);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      color: #f5f7f9;
+      background: #2f373f;
+      color: #ffffff;
       padding: 9px 18px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.2s ease;
       z-index: 99;
       white-space: nowrap;
     }
@@ -324,22 +382,18 @@
       opacity: 1;
     }
 
-    /* 极简 5 分钟悬浮胶囊 */
     .timer-fab {
       position: fixed;
-      right: 20px;
-      bottom: calc(env(safe-area-inset-bottom) + 22px);
-      background: rgba(42, 49, 56, 0.86);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      color: #f5f7f9;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      right: 18px;
+      bottom: calc(env(safe-area-inset-bottom) + 20px);
+      background: #2f373f;
+      color: #ffffff;
+      border: none;
       border-radius: 999px;
-      padding: 12px 20px;
-      font-size: 13.5px;
+      padding: 13px 20px;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: 0.4px;
-      box-shadow: 0 10px 26px rgba(42, 49, 56, 0.18);
+      box-shadow: 0 6px 18px rgba(43, 49, 55, 0.2);
       cursor: pointer;
       z-index: 50;
     }
@@ -347,11 +401,14 @@
     .timer-modal {
       display: none;
       position: fixed;
-      right: 20px;
-      bottom: calc(env(safe-area-inset-bottom) + 76px);
-      border-radius: 26px;
-      padding: 18px;
+      right: 18px;
+      bottom: calc(env(safe-area-inset-bottom) + 74px);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
       width: 224px;
+      box-shadow: 0 10px 28px rgba(43, 49, 55, 0.14);
       z-index: 50;
       text-align: center;
     }
@@ -364,8 +421,7 @@
       font-size: 36px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.5px;
-      margin: 4px 0 14px;
+      margin: 4px 0 12px;
       color: var(--text);
     }
   </style>
@@ -383,22 +439,225 @@
     <div id="quoteCard" class="quote-box"></div>
 
     <div id="homeGrid" class="list-grid"></div>
-    <div id="detailPanel" class="panel glass"></div>
+    <div id="detailPanel" class="panel"></div>
+
+    <div class="backup-bar">
+      <button onclick="exportData()">导出备份</button>
+      ·
+      <button onclick="importData()">导入备份</button>
+    </div>
   </div>
 
-  <div id="timerModal" class="timer-modal glass">
-    <div style="font-size:12px;color:var(--muted);">先试 5 分钟，随时可停</div>
+  <div id="timerModal" class="timer-modal">
+    <div style="font-size:12.5px;color:var(--muted);">先试 5 分钟，随时可停</div>
     <div id="timeDisplay" class="time-big">05:00</div>
     <div style="display:flex;gap:8px;justify-content:center;">
-      <button class="btn-small btn-slate" id="timerToggle" onclick="toggleTimer()">开始</button>
+      <button class="btn-small" style="background:var(--slate);color:#fff;" id="timerToggle" onclick="toggleTimer()">开始</button>
       <button class="btn-small btn-ghost" onclick="resetTimer()">重置</button>
     </div>
   </div>
   <button class="timer-fab" onclick="toggleTimerModal()">5 min</button>
 
   <script>
+    const THEME_COLORS = {
+      inner:   { main: "#7a6354", soft: "#efe9e4" },
+      delay:   { main: "#465e73", soft: "#e6edf3" },
+      anxious: { main: "#3c5861", soft: "#e4ecef" },
+      fail:    { main: "#545961", soft: "#eaeced" },
+      low:     { main: "#4d665a", soft: "#e6eee9" },
+      mood:    { main: "#6b505c", soft: "#efe8eb" }
+    };
+
+    // 每个选项配备独立、不重复的具象 SVG 线框图标
+    const ICONS = {
+      heart_praise: '<path d="M12 20s-7-4.5-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.5 12 20 12 20z"/>',
+      small_star:   '<path d="M12 3l2.4 5.2L20 9l-4 4 .9 5.6L12 15.9 7.1 18.6 8 13 4 9l5.6-.8L12 3z"/>',
+      phone_off:    '<rect x="7" y="2.8" width="10" height="18.4" rx="2.5"/><path d="M4 20L20 4"/>',
+      headphones:   '<path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/>',
+      group_chat:   '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H11l-4 4v-4H6.5A2.5 2.5 0 0 1 4 13.5v-7z"/><path d="M8.5 10h7"/>',
+      unjudge_eye:  '<circle cx="12" cy="12" r="7.5"/><path d="M8 12h8"/>',
+      shift_change: '<path d="M7 7h10l-2.5-2.5M17 17H7l2.5 2.5"/>',
+      soft_cycle:   '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+
+      stopwatch:    '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.8M9 3h6M12 3v3"/>',
+      stairs:       '<path d="M4 19h4v-4h4v-4h4V7h4"/>',
+      play_video:   '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5v-5z"/>',
+      layout_grid:  '<rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M10 9.5V20"/>',
+      trophy:       '<path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8.5 20h7"/>',
+      bolt_do:      '<path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/>',
+      feel_first:   '<path d="M12 21c4.5-3 7-6.2 7-10a7 7 0 1 0-14 0c0 3.8 2.5 7 7 10z"/><circle cx="12" cy="11" r="2"/>',
+
+      running:      '<circle cx="13" cy="5" r="2"/><path d="M9 11l3-2 3 2 2 4M11 12l-2 6M14 13l1 7"/>',
+      broom:        '<path d="M19 4L9.5 13.5"/><path d="M6 12l6 6-3 2-5-5 2-3z"/>',
+      shopping_bag: '<path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+      clock_now:    '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+      shield_check: '<path d="M12 3l7.5 3v5.5c0 4.5-3.2 7.8-7.5 9.5-4.3-1.7-7.5-5-7.5-9.5V6L12 3z"/><path d="M9 12l2 2 4-4"/>',
+      pen_step:     '<path d="M16 4l4 4-9.5 9.5L6 18l.5-4.5L16 4z"/>',
+      calendar_wk:  '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+      apple_snack:  '<path d="M12 7c-3 0-6 2.2-6 6 0 4 2.8 7 6 7 3.2 0 6-3 6-7 0-3.8-3-6-6-6z"/><path d="M12 7c0-2 1.5-3.5 3-3.5"/>',
+
+      window_view:  '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/>',
+      copy_doc:     '<rect x="8.5" y="8" width="10.5" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+      target:       '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+      repeat_loop:  '<path d="M4 10a6 6 0 0 1 6-6h7M14 1l3 3-3 3M20 14a6 6 0 0 1-6 6H7M10 23l-3-3 3-3"/>',
+      trending_up:  '<path d="M3.5 17l6-6 4 4 7-7"/><path d="M15.5 8H20.5v5"/>',
+      flag_progress:'<path d="M5 4v17M5 5h12l-2.5 4L17 13H5"/>',
+      mirror_take:  '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/>',
+
+      coffee_cup:   '<path d="M5 10h11v5.5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V10z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2M8.5 6.5c0-1 .8-1.5 0-2.5M12 6.5c0-1 .8-1.5 0-2.5"/>',
+      tv_screen:    '<rect x="3" y="6.5" width="18" height="12" rx="2.5"/><path d="M8.5 3.5L12 6.5l3.5-3M9 21h6"/>',
+      feather:      '<path d="M19.5 4.5c-4 0-9.5 3.5-12 9L4 20l6.5-3.5c5.5-2.5 9-8 9-12z"/><path d="M8 16l6.5-6.5"/>',
+      battery_mid:  '<rect x="3" y="7" width="16" height="10" rx="2.2"/><path d="M21 10.5v3M7 10.5v3M11 10.5v3"/>',
+      gift_box:     '<rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/>',
+      sunset_wrap:  '<path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 4v5"/>',
+      warm_bowl:    '<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 19h8"/>',
+
+      gamepad:      '<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r="0.7" fill="currentColor"/><circle cx="17.5" cy="13.5" r="0.7" fill="currentColor"/>',
+      eye_off:      '<path d="M3 12s3.5-6 9-6c1.5 0 2.9.4 4.1 1M21 12s-3.5 6-9 6c-1.5 0-2.9-.4-4.1-1"/><path d="M4 20L20 4"/>',
+      moon_quiet:   '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
+      wind_breath:  '<path d="M3 9h11.5a2.5 2.5 0 1 0-2.5-2.5M3 13.5h15a2.5 2.5 0 1 1-2.5 2.5M3 18h8"/>',
+      cloud_safe:   '<path d="M6.5 18h11a4 4 0 0 0 .5-8 5 5 0 0 0-9.7-1.4A3.5 3.5 0 0 0 6.5 18z"/>',
+      spark_idea:   '<path d="M12 3v2M5.6 5.6l1.4 1.4M18.4 5.6L17 7M9 18h6M10 21h4M8.5 14a4 4 0 1 1 7 0c-.8 1-1.5 1.8-1.5 2.5h-4c0-.7-.7-1.5-1.5-2.5z"/>',
+
+      plus_note:    '<path d="M6 4h12v16H6zM9 9h6M9 13h4"/>'
+    };
+
+    const ITEM_VISUALS = {
+      // 内耗与自我批评
+      "自我批评出现时，立即夸自己一句":   { icon: "heart_praise", color: "#805c5c", bg: "#f1e8e8" },
+      "说出 1 个今天已经完成的小事":     { icon: "small_star",   color: "#806c50", bg: "#f1ece4" },
+      "关闭手机，摸一下眼前的实体物品":   { icon: "phone_off",    color: "#3f576c", bg: "#e6ecf1" },
+      "播放一段正念音频，打断否定画面":   { icon: "headphones",   color: "#5f566e", bg: "#eceaf0" },
+      "孤独时去家人群看看或听点人声":     { icon: "group_chat",   color: "#6d5c50", bg: "#efeae6" },
+      "少一点审视和审判自己的目光，对对错不用太执拗": { icon: "unjudge_eye", color: "#5e636e", bg: "#eceef1" },
+      "什么困扰我就去改变什么，不去批判自己": { icon: "shift_change", color: "#4f685c", bg: "#e7f0ec" },
+      "经期前这几天对自己宽容一点":       { icon: "soft_cycle",   color: "#7a5b63", bg: "#f0e8ea" },
+
+      // 拖延与无法启动
+      "打开 5 分钟倒计时，只试 5 分钟":   { icon: "stopwatch",    color: "#435d73", bg: "#e6edf2" },
+      "拆解出最简单的第一步动作":         { icon: "stairs",       color: "#4e6664", bg: "#e8efee" },
+      "搜教程视频直接照做，少动脑":       { icon: "play_video",   color: "#585e73", bg: "#eaebf0" },
+      "先搭大框架，问题写下来先放一边":   { icon: "layout_grid",  color: "#5a646e", bg: "#eceef0" },
+      "完成最小一步后夸自己一句":         { icon: "trophy",       color: "#7a6650", bg: "#f0ebe4" },
+      "只要执行力：有了预设就不停执行，删掉或选中，继续或停下": { icon: "bolt_do", color: "#445c6e", bg: "#e6ecf0" },
+      "不做计划，以当下感受为第一位，记录并做调整": { icon: "feel_first", color: "#6b5a52", bg: "#efeae7" },
+
+      // 焦虑与信息过载
+      "放下手机，用力活动一下身体":       { icon: "running",      color: "#46635c", bg: "#e6efec" },
+      "清理桌面，减少视觉杂乱":           { icon: "broom",        color: "#686258", bg: "#eeece8" },
+      "做一件超简单的事：买菜、做饭或家务": { icon: "shopping_bag", color: "#586855", bg: "#eaf0e8" },
+      "问自己：这事影响得了此刻的生活吗？": { icon: "clock_now",    color: "#3f5866", bg: "#e5ecf0" },
+      "问自己：我有能力结束这种内耗吗？":   { icon: "shield_check", color: "#4d616b", bg: "#e7ecef" },
+      "记录痛苦和未解决的事情时，帮自己写下下一步小行动": { icon: "pen_step", color: "#4c6370", bg: "#e6edf1" },
+      "周末不安排的话，容易自顾自刷社媒被社媒安排": { icon: "calendar_wk", color: "#685862", bg: "#efe9ed" },
+      "饥饿或胃不舒服时马上垫点东西":     { icon: "apple_snack",  color: "#78624d", bg: "#f0ebe5" },
+
+      // 失败与学新东西
+      "起身离开座位，看看窗外休息一下":     { icon: "window_view",  color: "#4b6673", bg: "#e6eef2" },
+      "打开参考模板直接模仿，不从零硬想":   { icon: "copy_doc",     color: "#5a606b", bg: "#eaecf0" },
+      "问自己学习目的，把标准降到 60 分":   { icon: "target",       color: "#735f52", bg: "#f0ebe7" },
+      "固定一个每天 5 分钟的最小流程":     { icon: "repeat_loop",  color: "#4e5f6e", bg: "#e8ecf0" },
+      "熬过陌生期，突破后进步会飞速":       { icon: "trending_up",  color: "#4b6659", bg: "#e6efe9" },
+      "都是小事情，做了可能被骂但进度是 50 或 100，不做进度是 0": { icon: "flag_progress", color: "#485e6b", bg: "#e6edf0" },
+      "看别人的视频或资料不作比较，问自己能学到什么、好的拿来用": { icon: "mirror_take", color: "#5f5b6e", bg: "#eceaf0" },
+
+      // 低能量与恢复
+      "慢喝咖啡或温水，不做重要决策":       { icon: "coffee_cup",   color: "#78604d", bg: "#f0ebe5" },
+      "停止信息摄入，看会儿轻松剧集":       { icon: "tv_screen",    color: "#4b5e73", bg: "#e6ebf1" },
+      "减负：今天哪怕只做 1 件最重要的事": { icon: "feather",      color: "#586b66", bg: "#e9efed" },
+      "收尾时不要太难太累，留一点余力":     { icon: "battery_mid",  color: "#526956", bg: "#e7efe8" },
+      "完成一点小任务就给自己小奖励":       { icon: "gift_box",     color: "#7a5c63", bg: "#f0e9eb" },
+      "只在一天结尾做思考和总结，避免暂时的恐慌和压力抑制行动": { icon: "sunset_wrap", color: "#6e5d50", bg: "#f0ebe6" },
+      "陌生环境需要熟悉食物陪伴过渡时，先给自己一点缓冲": { icon: "warm_bowl", color: "#576b5e", bg: "#e8f0eb" },
+
+      // 情绪与过度刺激
+      "烦躁时打几局拿手的游戏释放一下":     { icon: "gamepad",      color: "#5b5670", bg: "#ebeaf1" },
+      "过度兴奋时停止短剧和强刺激内容":     { icon: "eye_off",      color: "#6e525c", bg: "#efe8eb" },
+      "放下手机，换到安静、低刺激环境":     { icon: "moon_quiet",   color: "#475469", bg: "#e7eaf0" },
+      "深呼吸几次，告诉自己先慢下来":       { icon: "wind_breath",  color: "#4c6668", bg: "#e7eff0" },
+      "感到紧张或压力时，马上安慰自己安全没事，让前额叶接管": { icon: "cloud_safe", color: "#455e6e", bg: "#e6edf1" },
+      "幻想和想法也很重要，先接纳自己的想法再行动": { icon: "spark_idea", color: "#736153", bg: "#f0ece8" }
+    };
+
+    // 三级折叠内容（书单 / 片单 / 游戏 / 补充提醒与句子）
+    const SUB_RESOURCES = {
+      "少一点审视和审判自己的目光，对对错不用太执拗": {
+        label: "展开相关思考与提醒",
+        groups: [
+          { title: "提醒与句子", items: ["沉浸是少一个看自己的目光，没有审视自己的目光就没有对错执拗", "觉得可笑的是精心装扮、描眉画眼的时间本可做其他事"] }
+        ]
+      },
+      "只要执行力：有了预设就不停执行，删掉或选中，继续或停下": {
+        label: "展开执行提醒与衡量",
+        groups: [
+          { title: "提醒与句子", items: ["现在不是学理论，而是去做事、不断完成任务，培养完成任务的能力", "付出的东西和未来做衡量"] }
+        ]
+      },
+      "做一件超简单的事：买菜、做饭或家务": {
+        label: "展开做饭灵感片单",
+        groups: [
+          { title: "做饭 / 治愈美食", items: ["食戟之灵", "和歌子酒", "卫宫家今天的饭"] }
+        ]
+      },
+      "周末不安排的话，容易自顾自刷社媒被社媒安排": {
+        label: "展开无聊刷屏替代与饮食提示",
+        groups: [
+          { title: "无聊刷屏替代", items: ["简单物理学", "B站", "TikTok", "X"] },
+          { title: "饮食小提示", items: ["动脑那天多吃碳水少吃肉", "运动那天多吃蛋白质和碳水"] }
+        ]
+      },
+      "打开参考模板直接模仿，不从零硬想": {
+        label: "展开实用与社科书单",
+        groups: [
+          { title: "实用方法 / 社科经济", items: ["《别怕会有办法》", "《规则的悖论》", "经济学原理（薛绍峰/薛兆丰）", "资本的故事", "公平的代价", "普通人行为指南", "毛选", "学习的动力"] }
+        ]
+      },
+      "都是小事情，做了可能被骂但进度是 50 或 100，不做进度是 0": {
+        label: "展开学习积累提醒",
+        groups: [
+          { title: "提醒与句子", items: ["看什么都能学到东西，区别只是沉浸时间长短", "物理不好时练习算转速、圈数", "成就感来自即将得到的实质物理价值"] }
+        ]
+      },
+      "停止信息摄入，看会儿轻松剧集": {
+        label: "展开剧集 / 动画 / 电影清单",
+        groups: [
+          { title: "轻松喜剧 / 治愈日常", items: ["俗女养成记", "燃情克利夫兰", "喜剧：随波逐流", "新喋喋故事", "帐篷外是欧洲", "能干的猫也忧郁", "卫宫家今天的饭", "relife", "我推是反派大小姐"] },
+          { title: "动画 / 电影 / 剧情", items: ["心理测量者", "只有我不在的城市", "大欺诈师", "娜娜", "外之国的少女", "地狱客栈", "rwby", "铃芽之旅", "午夜福音", "凯洛的末日日常", "皇家律师", "留校联盟", "世界上最糟糕的人", "暖暖内含光", "记忆碎片", "搏击俱乐部", "终结者：黑暗命运（格蕾丝）", "年轻气盛", "七武士", "地球上最后的夜晚", "安东尼亚家族", "启示", "最美丽的小事", "离经叛道", "与女人们的对话", "五月十二", "黑暗中的谋杀", "破烂回收站", "名侦探的献祭", "污秽不堪的你", "lesbian相爱相杀"] }
+        ]
+      },
+      "只在一天结尾做思考和总结，避免暂时的恐慌和压力抑制行动": {
+        label: "展开精力与节奏提醒",
+        groups: [
+          { title: "提醒与句子", items: ["一天精力有限，用在重要的地方，不榨干自己", "皮质醇高、多巴胺低时先放缓节奏"] }
+        ]
+      },
+      "完成一点小任务就给自己小奖励": {
+        label: "展开奖励书单 / 片单",
+        groups: [
+          { title: "奖励片单", items: ["能干的猫也忧郁", "异兽魔都", "我的天才女友", "11.11 the body 全女"] },
+          { title: "文学 / 小说 / 心理书单", items: ["战争与和平", "百年酒馆", "在西伯利亚森林中", "人间游戏", "金花的秘密", "遗忘诗行", "下一个百年", "最后一个道士", "《zoo》", "苹果浴", "准备好了没", "脏活", "窜商", "the power", "人选之选", "克莱尔维克斯"] }
+        ]
+      },
+      "烦躁时打几局拿手的游戏释放一下": {
+        label: "展开游戏清单",
+        groups: [
+          { title: "剧情 / 解谜游戏", items: ["sally face"] }
+        ]
+      },
+      "幻想和想法也很重要，先接纳自己的想法再行动": {
+        label: "展开想法与回应提醒",
+        groups: [
+          { title: "提醒与句子", items: ["学习时渴望外界回应时，留意是不是内心觉得孤单", "想法很多、不太能直接套用别人的做法时，用自己的话写下来"] }
+        ]
+      }
+    };
+
+    function getItemVisual(text) {
+      return ITEM_VISUALS[text] || { icon: "plus_note", color: "#5c6670", bg: "#eaedf0" };
+    }
+
     const QUOTES = [
-      "把自己当女朋友照顾，温柔说：先试 5 分钟。",
+      "温柔一点，先试 5 分钟。",
       "现在已完成的小事也很了不起。",
       "60 分就可以，不需要证明自己很聪明。",
       "新东西本来就难，突破后进步一定飞速。",
@@ -418,20 +677,25 @@
           "说出 1 个今天已经完成的小事",
           "关闭手机，摸一下眼前的实体物品",
           "播放一段正念音频，打断否定画面",
-          "孤独时去家人群看看或听点人声"
+          "孤独时去家人群看看或听点人声",
+          "少一点审视和审判自己的目光，对对错不用太执拗",
+          "什么困扰我就去改变什么，不去批判自己",
+          "经期前这几天对自己宽容一点"
         ]
       },
       {
         id: "delay",
         title: "拖延与无法启动",
         desc: "任务太复杂、规划模糊、发呆",
-        quote: "把自己当女朋友照顾，先试 5 分钟。",
+        quote: "先试 5 分钟，降低启动门槛。",
         items: [
           "打开 5 分钟倒计时，只试 5 分钟",
           "拆解出最简单的第一步动作",
           "搜教程视频直接照做，少动脑",
           "先搭大框架，问题写下来先放一边",
-          "完成最小一步后夸自己一句"
+          "完成最小一步后夸自己一句",
+          "只要执行力：有了预设就不停执行，删掉或选中，继续或停下",
+          "不做计划，以当下感受为第一位，记录并做调整"
         ]
       },
       {
@@ -444,7 +708,10 @@
           "清理桌面，减少视觉杂乱",
           "做一件超简单的事：买菜、做饭或家务",
           "问自己：这事影响得了此刻的生活吗？",
-          "问自己：我有能力结束这种内耗吗？"
+          "问自己：我有能力结束这种内耗吗？",
+          "记录痛苦和未解决的事情时，帮自己写下下一步小行动",
+          "周末不安排的话，容易自顾自刷社媒被社媒安排",
+          "饥饿或胃不舒服时马上垫点东西"
         ]
       },
       {
@@ -457,7 +724,9 @@
           "打开参考模板直接模仿，不从零硬想",
           "问自己学习目的，把标准降到 60 分",
           "固定一个每天 5 分钟的最小流程",
-          "熬过陌生期，突破后进步会飞速"
+          "熬过陌生期，突破后进步会飞速",
+          "都是小事情，做了可能被骂但进度是 50 或 100，不做进度是 0",
+          "看别人的视频或资料不作比较，问自己能学到什么、好的拿来用"
         ]
       },
       {
@@ -470,7 +739,9 @@
           "停止信息摄入，看会儿轻松剧集",
           "减负：今天哪怕只做 1 件最重要的事",
           "收尾时不要太难太累，留一点余力",
-          "完成一点小任务就给自己小奖励"
+          "完成一点小任务就给自己小奖励",
+          "只在一天结尾做思考和总结，避免暂时的恐慌和压力抑制行动",
+          "陌生环境需要熟悉食物陪伴过渡时，先给自己一点缓冲"
         ]
       },
       {
@@ -482,7 +753,9 @@
           "烦躁时打几局拿手的游戏释放一下",
           "过度兴奋时停止短剧和强刺激内容",
           "放下手机，换到安静、低刺激环境",
-          "深呼吸几次，告诉自己先慢下来"
+          "深呼吸几次，告诉自己先慢下来",
+          "感到紧张或压力时，马上安慰自己安全没事，让前额叶接管",
+          "幻想和想法也很重要，先接纳自己的想法再行动"
         ]
       }
     ];
@@ -494,6 +767,10 @@
         items: c.items.map(t => ({ text: t, done: false }))
       }))
     };
+
+    function getTheme(id) {
+      return THEME_COLORS[id] || { main: "#465e73", soft: "#e6edf3" };
+    }
 
     function save() {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
@@ -520,15 +797,15 @@
       grid.innerHTML = "";
       state.categories.forEach((cat, idx) => {
         const doneCount = cat.items.filter(i => i.done).length;
-        const cleanTitle = cat.title.replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, "");
+        const theme = getTheme(cat.id);
         const div = document.createElement("div");
-        div.className = "card glass";
+        div.className = "card";
         div.innerHTML = `
           <div class="card-left">
-            <div class="card-title">${cleanTitle}</div>
+            <div class="card-title" style="color:${theme.main};">${cat.title}</div>
             <div class="card-desc">${cat.desc}</div>
           </div>
-          <div class="pill">${doneCount}/${cat.items.length}</div>
+          <div class="pill" style="color:${theme.main};background:${theme.soft};">${doneCount}/${cat.items.length}</div>
         `;
         div.onclick = () => openCategory(idx);
         grid.appendChild(div);
@@ -537,31 +814,83 @@
 
     function openCategory(idx) {
       const cat = state.categories[idx];
+      const theme = getTheme(cat.id);
       document.getElementById("homeGrid").style.display = "none";
       const panel = document.getElementById("detailPanel");
       panel.classList.add("show");
       panel.innerHTML = `
-        <button class="back" onclick="renderHome()">‹ 返回</button>
-        <h2 class="panel-title">${cat.title}</h2>
-        <div class="panel-quote">${cat.quote}</div>
-        <div id="itemsList"></div>
+        <button class="back" style="color:${theme.main};" onclick="renderHome()">‹ 返回</button>
+        <h2 class="panel-title" style="color:${theme.main};">${cat.title}</h2>
+        <div class="panel-quote" style="background:${theme.soft};color:${theme.main};">${cat.quote}</div>
+        <div id="itemsList" class="items-list"></div>
         <div class="add-row">
           <input id="newItemInput" placeholder="新增一条小动作..." />
-          <button class="btn-small btn-slate" onclick="addItem(${idx})">添加</button>
+          <button class="btn-small" style="background:${theme.main};color:#fff;" onclick="addItem(${idx})">添加</button>
         </div>
       `;
       const list = document.getElementById("itemsList");
       cat.items.forEach((it) => {
+        const vis = getItemVisual(it.text);
+        const svgPath = ICONS[vis.icon] || ICONS.plus_note;
+        const wrap = document.createElement("div");
+        wrap.className = "item-wrap";
+
         const row = document.createElement("div");
         row.className = "item" + (it.done ? " done" : "");
-        row.innerHTML = `<div class="check">${it.done ? "✓" : ""}</div><div class="item-text">${it.text}</div>`;
+        const checkStyle = it.done
+          ? `background:${vis.color};border-color:${vis.color};`
+          : `border-color:${vis.color}66;`;
+        row.innerHTML = `
+          <div class="sketch-badge" style="background:${vis.bg};">
+            <svg viewBox="0 0 24 24" style="stroke:${vis.color};">${svgPath}</svg>
+          </div>
+          <div class="item-text" style="color:${vis.color};">${it.text}</div>
+          <div class="check" style="${checkStyle}">${it.done ? "✓" : ""}</div>
+        `;
         row.onclick = () => {
           it.done = !it.done;
           save();
           if (it.done) showToast("完成了一小步");
           openCategory(idx);
         };
-        list.appendChild(row);
+        wrap.appendChild(row);
+
+        const sub = SUB_RESOURCES[it.text];
+        if (sub) {
+          const btn = document.createElement("button");
+          btn.className = "sub-toggle";
+          btn.innerHTML = `<span>${sub.label}</span><span>▾</span>`;
+
+          const subBox = document.createElement("div");
+          subBox.className = "sub-list";
+          sub.groups.forEach(g => {
+            const gt = document.createElement("div");
+            gt.className = "sub-group-title";
+            gt.textContent = g.title;
+            subBox.appendChild(gt);
+
+            const tw = document.createElement("div");
+            tw.className = "tag-wrap";
+            g.items.forEach(name => {
+              const span = document.createElement("span");
+              span.className = "tag";
+              span.textContent = name;
+              tw.appendChild(span);
+            });
+            subBox.appendChild(tw);
+          });
+
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const isOpen = subBox.classList.toggle("open");
+            btn.lastElementChild.textContent = isOpen ? "▴" : "▾";
+          };
+
+          wrap.appendChild(btn);
+          wrap.appendChild(subBox);
+        }
+
+        list.appendChild(wrap);
       });
     }
 
@@ -573,6 +902,35 @@
       save();
       showToast("已添加");
       openCategory(idx);
+    }
+
+    function exportData() {
+      const dataStr = JSON.stringify(state);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(dataStr).then(() => {
+          showToast("已复制备份，可粘到备忘录保存");
+        }).catch(() => prompt("请复制下面这段备份文字：", dataStr));
+      } else {
+        prompt("请复制下面这段备份文字：", dataStr);
+      }
+    }
+
+    function importData() {
+      const raw = prompt("请粘贴之前复制的备份文字：");
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.categories)) {
+          state = parsed;
+          save();
+          renderHome();
+          showToast("已恢复备份");
+        } else {
+          showToast("格式不对，未覆盖");
+        }
+      } catch (e) {
+        showToast("格式不对，未覆盖");
+      }
     }
 
     let seconds = 300;
